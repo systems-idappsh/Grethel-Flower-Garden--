@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Un jardín vivo y mágico con un mensaje especial escondido.">
+  <meta name="theme-color" content="#f7d7e7">
+  <title>El jardín vivo del mensaje secreto</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app" id="app">
+    <section class="intro" id="introScreen" aria-labelledby="introTitle">
+      <div class="intro__glow" aria-hidden="true"></div>
+      <div class="intro__card">
+        <div class="envelope" aria-hidden="true">
+          <div class="envelope__back"></div>
+          <div class="envelope__paper"><span class="envelope__heart">♥</span></div>
+          <div class="envelope__flap"></div>
+          <div class="envelope__front"></div>
+          <span class="envelope__spark envelope__spark--1"></span>
+          <span class="envelope__spark envelope__spark--2"></span>
+          <span class="envelope__spark envelope__spark--3"></span>
+        </div>
+        <p class="eyebrow">—͟͞͞ ✮❭❱ TIENES UNA SORPRESA ESPECIAL .ᐟ.ᐟ.ᐟ</p>
+        <h1 id="introTitle">Hay un Mensaje Especial escondido para ti  (๑˃̵ᴗ˂̵)و </h1>
+        <p class="intro__copy">Entra al jardín, explora sus secretos y encuentra la sorpresa. ଘ(੭˃ᴗ˂)੭ Tienes cuatro oportunidades. ಠﭛಠ</p>
+        <button class="button button--primary button--large" id="enterButton" type="button">
+          <span class="button__flower" aria-hidden="true"></span>
+          Entrar al jardín secreto
+        </button>
+        <p class="intro__note">El primer toque activa la música, los sonidos y todo el jardín.</p>
+      </div>
+      <div class="intro__meadow" aria-hidden="true"></div>
+    </section>
+
+    <section class="garden is-hidden" id="gardenScreen" aria-label="Jardín del mensaje secreto">
+      <header class="hud">
+        <div class="hud__title">
+          <span class="hud__mark" aria-hidden="true"></span>
+          <div>
+            <p class="hud__eyebrow">JARDÍN VIVO</p>
+            <h2>Encuentra el mensaje</h2>
+          </div>
+        </div>
+
+        <div class="attempts" aria-label="Oportunidades disponibles">
+          <span class="attempts__label">Oportunidades</span>
+          <div class="attempts__flowers" id="attemptsFlowers">
+            <span class="life-flower" data-life="0" aria-hidden="true"><i></i></span>
+            <span class="life-flower" data-life="1" aria-hidden="true"><i></i></span>
+            <span class="life-flower" data-life="2" aria-hidden="true"><i></i></span>
+            <span class="life-flower" data-life="3" aria-hidden="true"><i></i></span>
+          </div>
+        </div>
+
+        <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" aria-label="Desactivar sonido">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path class="sound-toggle__speaker" d="M5 13h5l7-6v18l-7-6H5z"></path>
+            <path class="sound-toggle__wave" d="M21 11c2 2 2 8 0 10M24 8c5 4 5 12 0 16"></path>
+          </svg>
+          <span>Sonido</span>
+        </button>
+      </header>
+
+      <div class="garden-stage" id="gardenStage">
+        <canvas id="sceneCanvas" aria-hidden="true"></canvas>
+
+        <div class="hideouts" id="hideoutsContainer" aria-label="Quince escondites del jardín">
+          <button class="hideout hideout--cloud" style="--x:76%;--y:17%;--s:.94;--z:3;--hit:ellipse(48% 40% at 50% 52%)" type="button" data-hideout-id="cloud" aria-label="Revisar la nube algodonosa">
+            <svg class="hideout__svg" viewBox="0 0 120 90" aria-hidden="true">
+              <defs><linearGradient id="g-cloud" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c9dff0"/></linearGradient></defs>
+              <g class="hideout__object">
+                <ellipse cx="60" cy="69" rx="47" ry="12" fill="#6d7c9b" opacity=".2"/>
+                <path d="M22 66c-11-2-14-18-4-25 5-4 11-4 16-2 4-16 25-23 39-12 6 4 9 10 9 17 17-4 31 7 29 21-2 10-11 16-22 16H31c-6 0-10-5-9-15z" fill="url(#g-cloud)" stroke="#7082a1" stroke-width="3"/>
+                <path d="M37 45c12-13 31-15 43-2" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+              </g>
+            </svg>
+            <span class="hideout__name">Nube algodonosa</span>
+          </button>
+
+          <button class="hideout hideout--balloon" style="--x:91%;--y:31%;--s:.88;--z:5;--hit:ellipse(39% 49% at 50% 42%)" type="button" data-hideout-id="balloon" aria-label="Revisar el globo rosa">
+            <svg class="hideout__svg" viewBox="0 0 90 130" aria-hidden="true">
+              <defs><radialGradient id="g-balloon" cx=".35" cy=".25"><stop stop-color="#ffd9e9"/><stop offset=".45" stop-color="#f76da9"/><stop offset="1" stop-color="#c82e73"/></radialGradient></defs>
+              <g class="hideout__object">
+                <path d="M45 96c-5 15 9 21 0 32" fill="none" stroke="#7a536c" stroke-width="2"/>
+                <path d="M39 91h12l-6 10z" fill="#c82e73"/>
+                <ellipse cx="45" cy="48" rx="32" ry="43" fill="url(#g-balloon)" stroke="#9d245e" stroke-width="3"/>
+                <ellipse cx="33" cy="28" rx="8" ry="14" fill="#fff" opacity=".55" transform="rotate(20 33 28)"/>
+              </g>
+            </svg>
+            <span class="hideout__name">Globo rosa</span>
+          </button>
+
+          <button class="hideout hideout--kite" style="--x:16%;--y:25%;--s:.86;--z:5;--hit:polygon(15% 15%,85% 8%,88% 70%,55% 98%,20% 76%)" type="button" data-hideout-id="kite" aria-label="Revisar la cometa">
+            <svg class="hideout__svg" viewBox="0 0 115 130" aria-hidden="true">
+              <g class="hideout__object">
+                <path d="M58 77c-18 13 7 20-11 33 17 1 7 12 20 18" fill="none" stroke="#6e4d68" stroke-width="2.5"/>
+                <path d="M20 45 58 8l37 38-37 36z" fill="#f86ea8" stroke="#763b64" stroke-width="3"/>
+                <path d="M58 8v74M20 45h75" stroke="#fff5c4" stroke-width="3"/>
+                <path d="M58 8 20 45l38 37z" fill="#ffc857" opacity=".75"/>
+                <path d="m45 106 11-5 5 10zM57 121l10-5 5 9z" fill="#ee5c9b"/>
+              </g>
+            </svg>
+            <span class="hideout__name">Cometa traviesa</span>
+          </button>
+
+          <button class="hideout hideout--birdhouse" style="--x:8%;--y:50%;--s:.93;--z:8;--hit:polygon(10% 35%,50% 4%,92% 35%,82% 96%,18% 96%)" type="button" data-hideout-id="birdhouse" aria-label="Revisar la casita de pájaros">
+            <svg class="hideout__svg" viewBox="0 0 120 140" aria-hidden="true">
+              <g class="hideout__object">
+                <path d="M58 104v34" stroke="#704a35" stroke-width="9" stroke-linecap="round"/>
+                <path d="m14 52 46-42 47 42" fill="#f47aa8" stroke="#67394f" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M25 47h70v63H25z" fill="#ffd682" stroke="#67394f" stroke-width="4"/>
+                <circle cx="60" cy="73" r="15" fill="#473145"/>
+                <path d="M45 96h30" stroke="#7b5036" stroke-width="6" stroke-linecap="round"/>
+                <path d="M37 48h46" stroke="#fff4c9" stroke-width="4" opacity=".65"/>
+              </g>
+            </svg>
+            <span class="hideout__name">Casita</span>
+          </button>
+
+          <button class="hideout hideout--lantern" style="--x:85%;--y:53%;--s:.88;--z:9;--hit:polygon(25% 5%,75% 5%,88% 96%,12% 96%)" type="button" data-hideout-id="lantern" aria-label="Revisar el farol">
+            <svg class="hideout__svg" viewBox="0 0 90 130" aria-hidden="true">
+              <defs><radialGradient id="g-lantern"><stop stop-color="#fff9b0"/><stop offset=".55" stop-color="#ffc957"/><stop offset="1" stop-color="#f47b36"/></radialGradient></defs>
+              <g class="hideout__object">
+                <path d="M28 29c0-23 34-23 34 0" fill="none" stroke="#3e3b50" stroke-width="6"/>
+                <path d="M18 39h54l-6 70H24z" fill="#3e4353" stroke="#282a38" stroke-width="3"/>
+                <path d="M29 48h32l-4 51H33z" fill="url(#g-lantern)" stroke="#fff0ac" stroke-width="2"/>
+                <path d="M20 39h50M23 110h44" stroke="#282a38" stroke-width="7" stroke-linecap="round"/>
+                <circle cx="43" cy="68" r="3" fill="#fff" opacity=".9"/>
+                <circle cx="51" cy="81" r="2" fill="#fff" opacity=".8"/>
+              </g>
+            </svg>
+            <span class="hideout__name">Farol</span>
+          </button>
+
+          <button class="hideout hideout--flower" style="--x:55%;--y:52%;--s:.92;--z:9;--hit:ellipse(45% 49% at 50% 52%)" type="button" data-hideout-id="flower" aria-label="Revisar la flor grande">
+            <svg class="hideout__svg" viewBox="0 0 110 140" aria-hidden="true">
+              <defs><radialGradient id="g-flower"><stop stop-color="#fff7a6"/><stop offset="1" stop-color="#ed9a23"/></radialGradient></defs>
+              <g class="hideout__object">
+                <path d="M55 72v65" stroke="#3e8c4c" stroke-width="8" stroke-linecap="round"/>
+                <path d="M53 102c-18-19-31-6-29 10 15 5 25-1 29-10zM58 116c17-18 30-4 27 11-13 5-23-1-27-11z" fill="#58b45f" stroke="#2f7b3b" stroke-width="3"/>
+                <g fill="#f76ca7" stroke="#a62d69" stroke-width="2.5">
+                  <ellipse cx="55" cy="28" rx="15" ry="25"/><ellipse cx="79" cy="41" rx="15" ry="25" transform="rotate(60 79 41)"/>
+                  <ellipse cx="77" cy="68" rx="15" ry="25" transform="rotate(120 77 68)"/><ellipse cx="32" cy="68" rx="15" ry="25" transform="rotate(60 32 68)"/>
+                  <ellipse cx="30" cy="41" rx="15" ry="25" transform="rotate(120 30 41)"/>
+                </g>
+                <circle cx="55" cy="50" r="18" fill="url(#g-flower)" stroke="#a66b1d" stroke-width="3"/>
+              </g>
+            </svg>
+            <span class="hideout__name">Flor cantante</span>
+          </button>
+
+          <button class="hideout hideout--frog" style="--x:28%;--y:61%;--s:.9;--z:11;--hit:ellipse(47% 40% at 50% 58%)" type="button" data-hideout-id="frog" aria-label="Revisar la ranita">
+            <svg class="hideout__svg" viewBox="0 0 120 105" aria-hidden="true">
+              <g class="hideout__object">
+                <ellipse cx="60" cy="82" rx="47" ry="17" fill="#225f3d" opacity=".22"/>
+                <ellipse cx="60" cy="62" rx="38" ry="31" fill="#69bf66" stroke="#2f7042" stroke-width="3"/>
+                <circle cx="39" cy="34" r="16" fill="#72cd6e" stroke="#2f7042" stroke-width="3"/>
+                <circle cx="81" cy="34" r="16" fill="#72cd6e" stroke="#2f7042" stroke-width="3"/>
+                <circle cx="39" cy="35" r="6" fill="#253537"/><circle cx="81" cy="35" r="6" fill="#253537"/>
+                <circle cx="37" cy="32" r="2" fill="#fff"/><circle cx="79" cy="32" r="2" fill="#fff"/>
+                <path d="M47 64q13 11 26 0" fill="none" stroke="#31583e" stroke-width="3" stroke-linecap="round"/>
+                <path d="M24 80 8 94M96 80l16 14" stroke="#3a8249" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="44" cy="57" r="4" fill="#f58fae" opacity=".75"/><circle cx="76" cy="57" r="4" fill="#f58fae" opacity=".75"/>
+              </g>
+            </svg>
+            <span class="hideout__name">Ranita curiosa</span>
+          </button>
+
+          <button class="hideout hideout--pot" style="--x:69%;--y:68%;--s:.91;--z:13;--hit:polygon(16% 20%,84% 20%,73% 96%,27% 96%)" type="button" data-hideout-id="pot" aria-label="Revisar la maceta">
+            <svg class="hideout__svg" viewBox="0 0 110 130" aria-hidden="true">
+              <g class="hideout__object">
+                <path d="M55 40c-7-26-29-22-31-8 15 5 25 6 31 8zM56 41c4-28 29-28 32-12-14 9-24 10-32 12z" fill="#5fb65f" stroke="#2d7540" stroke-width="3"/>
+                <path d="M54 46V17" stroke="#31824a" stroke-width="5"/>
+                <path d="M18 53h74L79 117H31z" fill="#e77f54" stroke="#8e4736" stroke-width="4"/>
+                <path d="M13 46h84v20H13z" rx="5" fill="#f49b68" stroke="#8e4736" stroke-width="4"/>
+                <path d="M34 71h42" stroke="#ffc09b" stroke-width="4" opacity=".7"/>
+              </g>
+            </svg>
+            <span class="hideout__name">Maceta</span>
+          </button>
+
+          <button class="hideout hideout--stone" style="--x:14%;--y:76%;--s:.96;--z:16;--hit:ellipse(48% 38% at 50% 60%)" type="button" data-hideout-id="stone" aria-label="Revisar la piedra">
+            <svg class="hideout__svg" viewBox="0 0 130 90" aria-hidden="true">
+              <defs><linearGradient id="g-stone" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b9c2cb"/><stop offset="1" stop-color="#687887"/></linearGradient></defs>
+              <g class="hideout__object">
+                <ellipse cx="65" cy="77" rx="55" ry="9" fill="#254d40" opacity=".25"/>
+                <path d="M10 73c2-19 10-39 30-45 17-24 49-17 58 2 16 4 24 19 22 43z" fill="url(#g-stone)" stroke="#52616f" stroke-width="4"/>
+                <path d="M35 43c10-12 30-17 45-9M26 61c11 4 22 3 32-1" fill="none" stroke="#d9e1e5" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+                <circle cx="94" cy="53" r="4" fill="#667786"/>
+              </g>
+            </svg>
+            <span class="hideout__name">Piedra suave</span>
+          </button>
+
+          <button class="hideout hideout--basket" style="--x:42%;--y:79%;--s:.93;--z:17;--hit:ellipse(46% 43% at 50% 60%)" type="button" data-hideout-id="basket" aria-label="Revisar la canasta">
+            <svg class="hideout__svg" viewBox="0 0 130 115" aria-hidden="true">
+              <g class="hideout__object">
+                <path d="M31 54c4-54 64-54 68 0" fill="none" stroke="#9c6032" stroke-width="8"/>
+                <path d="M13 49h104l-14 59H27z" fill="#d99a50" stroke="#7f4c2d" stroke-width="4"/>
+                <path d="M31 55v47M50 53v52M69 53v52M88 53v49M20 71h90M17 88h90" stroke="#f1c578" stroke-width="4" opacity=".85"/>
+                <path d="M13 49h104" stroke="#75452a" stroke-width="8" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <span class="hideout__name">Canasta</span>
+          </button>
+
+          <button class="hideout hideout--trunk" style="--x:82%;--y:82%;--s:.94;--z:18;--hit:polygon(6% 43%,94% 28%,96% 84%,10% 95%)" type="button" data-hideout-id="trunk" aria-label="Revisar el tronco">
+            <svg class="hideout__svg" viewBox="0 0 150 95" aria-hidden="true">
+              <g class="hideout__object">
+                <path d="M22 28c38 2 72-6 113 1l-6 50c-40-4-71 4-112 2z" fill="#9a6037" stroke="#5e3b28" stroke-width="4"/>
+                <ellipse cx="22" cy="54" rx="18" ry="28" fill="#bd7a45" stroke="#5e3b28" stroke-width="4"/>
+                <ellipse cx="22" cy="54" rx="9" ry="17" fill="none" stroke="#7d4e31" stroke-width="3"/>
+                <path d="M62 31c-5 12-3 29 7 44M101 27c-5 17-2 35 5 49" fill="none" stroke="#c88b55" stroke-width="5" opacity=".7"/>
+                <path d="M116 30c12-18 22-13 25-2" fill="none" stroke="#4c8b45" stroke-width="6"/>
+              </g>
+            </svg>
+            <span class="hideout__name">Tronco</span>
+          </button>
+
+          <button class="hideout hideout--leaf" style="--x:31%;--y:89%;--s:.84;--z:20;--hit:ellipse(48% 33% at 50% 52%)" type="button" data-hideout-id="leaf" aria-label="Revisar la hoja">
+            <svg class="hideout__svg" viewBox="0 0 135 85" aria-hidden="true">
+              <g class="hideout__object">
+                <path d="M9 51C35 7 93 3 126 26c-18 41-69 57-117 25z" fill="#60b65c" stroke="#2d7340" stroke-width="4"/>
+                <path d="M17 52c30-2 58-13 91-29M55 40l-8-18M78 32l11 21" fill="none" stroke="#d3ec88" stroke-width="3" stroke-linecap="round"/>
+                <path d="M8 57c-6 6-7 14-7 20" fill="none" stroke="#4a7e3d" stroke-width="4"/>
+              </g>
+            </svg>
+            <span class="hideout__name">Hoja gigante</span>
+          </button>
+
+          <button class="hideout hideout--shell" style="--x:58%;--y:90%;--s:.82;--z:20;--hit:ellipse(47% 42% at 50% 58%)" type="button" data-hideout-id="shell" aria-label="Revisar la concha">
+            <svg class="hideout__svg" viewBox="0 0 115 95" aria-hidden="true">
+              <defs><radialGradient id="g-shell" cx=".4" cy=".3"><stop stop-color="#fff2dc"/><stop offset="1" stop-color="#ef9ca8"/></radialGradient></defs>
+              <g class="hideout__object">
+                <path d="M11 75c8-48 28-67 47-67 25 0 46 30 49 67z" fill="url(#g-shell)" stroke="#9b5e72" stroke-width="4"/>
+                <path d="M58 9v66M58 15 33 75M63 15l25 60M45 18 20 75M74 20l29 55" stroke="#ce7f91" stroke-width="3"/>
+                <path d="M8 75h102" stroke="#9b5e72" stroke-width="6" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <span class="hideout__name">Concha rosada</span>
+          </button>
+
+          <button class="hideout hideout--nest" style="--x:93%;--y:68%;--s:.79;--z:14;--hit:ellipse(48% 39% at 50% 58%)" type="button" data-hideout-id="nest" aria-label="Revisar el nido">
+            <svg class="hideout__svg" viewBox="0 0 120 90" aria-hidden="true">
+              <g class="hideout__object">
+                <ellipse cx="60" cy="61" rx="50" ry="24" fill="#8e603b" stroke="#593c29" stroke-width="4"/>
+                <path d="M15 51c28 12 62 14 92 0M20 66c30-8 52 13 83-3M26 39c24 18 49-3 70 14" fill="none" stroke="#d0a35f" stroke-width="5" stroke-linecap="round"/>
+                <ellipse cx="50" cy="43" rx="12" ry="17" fill="#c6e5f2" stroke="#6e8fa0" stroke-width="3"/>
+                <ellipse cx="72" cy="43" rx="12" ry="17" fill="#f3d7d0" stroke="#a77d78" stroke-width="3"/>
+              </g>
+            </svg>
+            <span class="hideout__name">Nido</span>
+          </button>
+
+          <button class="hideout hideout--chest" style="--x:6%;--y:91%;--s:.8;--z:21;--hit:polygon(8% 24%,92% 24%,96% 94%,4% 94%)" type="button" data-hideout-id="chest" aria-label="Revisar el cofrecito">
+            <svg class="hideout__svg" viewBox="0 0 130 100" aria-hidden="true">
+              <g class="hideout__object">
+                <path d="M13 47c0-28 15-40 52-40s52 12 52 40z" fill="#b56b46" stroke="#603b31" stroke-width="5"/>
+                <path d="M9 43h112v51H9z" fill="#a75d3d" stroke="#603b31" stroke-width="5"/>
+                <path d="M63 7v87M16 47h101" stroke="#e2b453" stroke-width="8"/>
+                <rect x="52" y="54" width="25" height="27" rx="5" fill="#f1c65f" stroke="#72502b" stroke-width="3"/>
+                <circle cx="65" cy="66" r="4" fill="#69452b"/>
+              </g>
+            </svg>
+            <span class="hideout__name">Cofrecito</span>
+          </button>
+        </div>
+
+        <div class="garden-bubble" id="gardenBubble" role="status" aria-live="polite"></div>
+
+        <div class="game-over-panel is-hidden" id="gameOverPanel">
+          <p class="game-over-panel__eyebrow">(」ﾟﾛﾟ)｣NOOOooooo━LA LLUVIA LLEGÓ AL JARDÍN</p>
+          <h3>No pasa nada, Dora la exploradora</h3>
+          <p>El jardín cambió de escondites. 웃+유=❤ Mira la tormenta y vuelve a intentarlo.</p>
+          <button class="button button--primary" id="restartButton" type="button">Intentar otra vez</button>
+        </div>
+
+        <div class="audio-nudge is-hidden" id="audioNudge">Toca el botón de sonido para activar la música.</div>
+      </div>
+    </section>
+
+    <div class="modal is-hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="modal__backdrop" data-close-confirm></div>
+      <section class="modal__panel modal__panel--confirm">
+        <div class="confirm-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="modal__eyebrow">UNA DECISIÓN IMPORTANTE (•﹏•;)</p>
+        <h2 id="confirmTitle">¿Estás segura de que está aquí?</h2>
+        <p id="confirmCopy">Puedes elegir otro escondite. (˶⸃ ⴰ⸃˶)♡  Todavía te quedan cuatro oportunidades.</p>
+        <div class="modal__actions">
+          <button class="button button--secondary" id="chooseOtherButton" type="button">Elegir otro</button>
+          <button class="button button--primary" id="confirmOpenButton" type="button">Sí, abrir aquí</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal is-hidden" id="memeModal" role="dialog" aria-modal="true" aria-labelledby="memeTitle">
+      <div class="modal__backdrop"></div>
+      <section class="meme-card" id="memeCard" data-theme="gamer">
+        <div class="meme-card__pattern" aria-hidden="true"></div>
+        <div class="meme-card__visual" id="memeVisual" aria-hidden="true"></div>
+        <div class="meme-card__content">
+          <p class="meme-card__tag" id="memeTag"></p>
+          <h2 id="memeTitle"></h2>
+          <p class="meme-card__text" id="memeText"></p>
+          <p class="meme-card__attempts" id="memeAttempts"></p>
+          <button class="button meme-card__button" id="memeContinueButton" type="button">Seguir buscando</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal modal--message is-hidden" id="messageModal" role="dialog" aria-modal="true" aria-labelledby="messageTitle">
+      <div class="modal__backdrop modal__backdrop--bright"></div>
+      <article class="message-card">
+        <div class="message-card__light" aria-hidden="true"></div>
+        <div class="message-card__seal" aria-hidden="true">♥</div>
+        <p class="message-card__eyebrow">ENCONTRASTE EL MENSAJE</p>
+        <h2 id="messageTitle">Para mi niña</h2>
+        <div class="message-card__body" id="messageLines">
+          <p>Gracias, mi niña hermosa.</p>
+          <p>Tu mensaje me puso muy feliz y me llegó mucho al corazón. ❤️</p>
+          <p>Sé que no hemos podido pasar mucho tiempo juntos y que casi no hablamos, pero quiero que sepas que siempre pienso en ti y que te quiero muchísimo.</p>
+          <p>Me encantó tu carta y la voy a guardar con mucho cariño.</p>
+          <p>Espero que podamos hablar más, vernos y compartir momentos bonitos juntos.</p>
+          <p>Gracias por quererme y por escribirme algo tan lindo.</p>
+          <p>Yo también te quiero mucho, mi niña. ❤️</p>
+        </div>
+        <div class="message-card__actions">
+          <button class="button button--secondary" id="readMessageButton" type="button">Escuchar el mensaje</button>
+          <button class="button button--primary" id="replayCelebrationButton" type="button">Lluvia de flores</button>
+          <button class="button button--ghost" id="playAgainButton" type="button">Jugar otra vez ┏(‘▀_▀’)ノ♬♪</button>
+        </div>
+      </article>
+    </div>
+
+    <aside class="debug-panel is-hidden" id="debugPanel" aria-live="polite">
+      <strong>Panel de escena</strong>
+      <span>Estado: <b id="debugState">DÍA</b></span>
+      <span>Intentos usados: <b id="debugAttempts">0</b></span>
+      <span>Nivel de oscuridad: <b id="debugDarkness">0.00</b></span>
+      <span>Lluvia activa: <b id="debugRain">NO</b></span>
+      <span>Sol visible: <b id="debugSun">SÍ</b></span>
+      <span>Luna visible: <b id="debugMoon">NO</b></span>
+      <span>Estrellas activas: <b id="debugStars">0</b></span>
+      <span>FPS: <b id="debugFps">0</b></span>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+{
+  "generated_at": "2026-06-26",
+  "runtime": "Chromium automated render via Playwright",
+  "syntax": {
+    "node_check": true,
+    "hideouts": 15,
+    "unique_hideout_ids": 15,
+    "html_ids_unique": true,
+    "rain_drop_configuration": 230,
+    "grass_blade_configuration": 640,
+    "flower_configuration": 62,
+    "star_configuration": 96
+  },
+  "scene_motion": {
+    "sample_after_1_2s": {
+      "cloudX": 0.3462737263504231,
+      "petalX": 0.8958469350813081,
+      "petalY": 0.9029180433957784,
+      "butterflyX": 0.5782284189932604,
+      "flowerGrowth": 0.007446112674512148
+    },
+    "sample_after_3_0s": {
+      "cloudX": 0.35356960768476686,
+      "petalX": 0.9322118735255973,
+      "petalY": 0.9844829709106993,
+      "butterflyX": 0.6456315952691378,
+      "flowerGrowth": 1
+    },
+    "mean_pixel_difference": 6.638,
+    "fraction_pixels_changed_above_12": 0.1394
+  },
+  "state_progression": [
+    {
+      "stage": "DÍA",
+      "phase": 0,
+      "darkness": 0,
+      "sunVisible": true,
+      "sunX": 0.73,
+      "sunY": 0.15,
+      "moonVisible": false,
+      "moonY": 0.78,
+      "stars": 0,
+      "rain": false,
+      "rainValue": 0
+    },
+    {
+      "stage": "TARDE",
+      "phase": 1,
+      "darkness": 0.25,
+      "sunVisible": true,
+      "sunX": 0.546,
+      "sunY": 0.28,
+      "moonVisible": false,
+      "moonY": 0.78,
+      "stars": 0,
+      "rain": false,
+      "rainValue": 0
+    },
+    {
+      "stage": "ATARDECER",
+      "phase": 2,
+      "darkness": 0.5,
+      "sunVisible": true,
+      "sunX": 0.361,
+      "sunY": 0.448,
+      "moonVisible": false,
+      "moonY": 0.78,
+      "stars": 0,
+      "rain": false,
+      "rainValue": 0
+    },
+    {
+      "stage": "NOCHE",
+      "phase": 3,
+      "darkness": 0.75,
+      "sunVisible": true,
+      "sunX": 0.177,
+      "sunY": 0.656,
+      "moonVisible": true,
+      "moonY": 0.281,
+      "stars": 74,
+      "rain": false,
+      "rainValue": 0
+    },
+    {
+      "stage": "LLUVIA",
+      "phase": 4,
+      "darkness": 1,
+      "sunVisible": false,
+      "sunX": 0.14,
+      "sunY": 0.7,
+      "moonVisible": true,
+      "moonY": 0.18,
+      "stars": 96,
+      "rain": true,
+      "rainValue": 1
+    }
+  ],
+  "rain": {
+    "elapsedMs": 460,
+    "intensity": 0.934,
+    "configuredDrops": 230,
+    "liveSplashes": 30,
+    "target": 1
+  },
+  "responsive": [
+    {
+      "viewport": "360x800",
+      "bodyScrollWidth": 360,
+      "innerWidth": 360,
+      "outside": [],
+      "below44px": [],
+      "canvasWidth": 360,
+      "canvasHeight": 724
+    },
+    {
+      "viewport": "390x844",
+      "bodyScrollWidth": 390,
+      "innerWidth": 390,
+      "outside": [],
+      "below44px": [],
+      "canvasWidth": 390,
+      "canvasHeight": 768
+    },
+    {
+      "viewport": "412x915",
+      "bodyScrollWidth": 412,
+      "innerWidth": 412,
+      "outside": [],
+      "below44px": [],
+      "canvasWidth": 412,
+      "canvasHeight": 839
+    },
+    {
+      "viewport": "768x1024",
+      "bodyScrollWidth": 768,
+      "innerWidth": 768,
+      "outside": [],
+      "below44px": [],
+      "canvasWidth": 768,
+      "canvasHeight": 942
+    },
+    {
+      "viewport": "1366x768",
+      "bodyScrollWidth": 1366,
+      "innerWidth": 1366,
+      "outside": [],
+      "below44px": [],
+      "canvasWidth": 1366,
+      "canvasHeight": 686
+    },
+    {
+      "viewport": "1920x1080",
+      "bodyScrollWidth": 1920,
+      "innerWidth": 1920,
+      "outside": [],
+      "below44px": [],
+      "canvasWidth": 1920,
+      "canvasHeight": 998
+    }
+  ],
+  "browser_errors": []
+}
